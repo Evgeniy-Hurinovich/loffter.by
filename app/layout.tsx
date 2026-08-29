@@ -32,15 +32,38 @@ export const metadata: Metadata = {
     template: "%s · LOFFTER.BY",
   },
   description: site.description,
+  applicationName: site.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "LOFFTER.BY — мебель лофт на заказ",
     description: site.description,
     locale: "ru_BY",
     type: "website",
-    url: site.url,
+    url: "/",
+    siteName: site.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "LOFFTER.BY — мебель лофт на заказ. Металл и дерево.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LOFFTER.BY — мебель лофт на заказ",
+    description: site.description,
+    images: ["/twitter-image"],
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon", type: "image/png" },
+    ],
+    apple: "/apple-icon",
   },
 };
 
