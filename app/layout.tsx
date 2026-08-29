@@ -45,10 +45,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "LOFFTER.BY — мебель лофт на заказ. Металл и дерево.",
+        type: "image/jpeg",
+        alt: "LOFFTER.BY — мебель лофт: металл и дерево",
       },
     ],
   },
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LOFFTER.BY — мебель лофт на заказ",
     description: site.description,
-    images: ["/twitter-image"],
+    images: ["/og.jpg"],
   },
   icons: {
     icon: [
