@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0a;
+  --bg-elev: #121212;
+  --graphite: #1c1c1c;
+  --metal: #2e3236;
+  --line: rgba(244, 241, 234, 0.12);
+  --wood: #c4a574;
+  --wood-deep: #8b5e3c;
+  --ember: #c45c26;
+  --ivory: #f4f1ea;
+  --muted: #a8a29a;
+  --danger: #e85d4c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-graphite: var(--graphite);
+  --color-metal: var(--metal);
+  --color-line: var(--line);
+  --color-wood: var(--wood);
+  --color-wood-deep: var(--wood-deep);
+  --color-ember: var(--ember);
+  --color-ivory: var(--ivory);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-unbounded);
+  --font-script: var(--font-marck);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ivory);
+}
+
+body {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--wood);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--wood);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-unbounded), var(--font-manrope), sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-marck), cursive;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wood-fill {
+  background:
+    linear-gradient(180deg, rgba(196, 165, 116, 0.16), rgba(92, 58, 33, 0.35)),
+    #9a7048;
+  background-blend-mode: multiply, normal;
+  color: #1a120c;
+}
+
+.metal-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 165, 116, 0.55),
+    transparent
+  );
+  height: 1px;
+}
+
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transform: scale(1.02);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-zoom img,
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+.card-hover {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 165, 116, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.link-metal {
+  position: relative;
+}
+
+.link-metal::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--wood);
+  transition: width 0.35s ease, left 0.35s ease;
+}
+
+.link-metal:hover::after,
+.link-metal[data-active="true"]::after {
+  left: 0;
+  width: 100%;
+}
+
+.btn-wood {
+  background:
+    linear-gradient(180deg, #d4b48a 0%, #c4a574 42%, #8b5e3c 100%);
+  color: #1a120c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px rgba(139, 94, 60, 0.28);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-wood:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(196, 165, 116, 0.4),
+    0 12px 32px rgba(196, 92, 38, 0.25);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(244, 241, 234, 0.22);
+  color: var(--ivory);
+  background: transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(244, 241, 234, 0.06);
+  border-color: var(--wood);
+  transform: translateY(-1px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spark {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade {
+  animation: fade 0.6s ease both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.modal-backdrop {
+  animation: fade 0.25s ease both;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  background: rgba(10, 10, 10, 0.55);
+  color: var(--ivory);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.field:hover {
+  border-color: rgba(196, 165, 116, 0.4);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--wood);
+  box-shadow: 0 0 0 3px rgba(196, 165, 116, 0.15);
+  background: rgba(18, 18, 18, 0.9);
+}
+
+.field::placeholder {
+  color: rgba(168, 162, 154, 0.75);
+}
+
+.depth-chip {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+  color: var(--wood);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-fade,
+  .animate-scale-in,
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .img-zoom img,
+  .card-hover {
+    transition: none;
+  }
+}
